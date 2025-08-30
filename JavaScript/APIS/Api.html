@@ -1,0 +1,56 @@
+<!--API(application programming interface) is like an waiter that means when we request anything as the clients it checkec server side and sends the required data that data will be ib (json format) here request is nothing but like url like amazon.in etc..-->
+<!--Examples(Twitter APIs) and some of the apis are paid and some of the free apis are like(catfact.ninja/fact(which shows the details about cat after every refresh it shows new info))-->
+<!--boredapi.com/api/activity(is another random api)-->
+
+<!--JSON(JavaScript Object Notation) in json objects are (or) data in the form of key value pairs(format) and in json the keys are in the type of strings only otherthan that if we mentioned another it will gives an error-->
+<!--json.org is a website to learn about json -->
+<!--jsonlint.com is a website to check the data is in the correct format of json-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+
+
+    <!--<h1>Get random image</h1>-->
+    <!--<button>Show </button>
+    <img id="result"/>-->
+    <input placeholder="enter country"/>
+    <button>Search</button>
+    <ul id="list"></ul>
+
+    <script src="APIapp.js"></script>
+
+</body>
+</html>
+
+<!--Testing API requests-->
+<!--Tools:Hoppscoth,Postman, Insomnia, etc-->
+<!--Ajax(Asynchronous JavaScript and XML) when we send requests to the server and gets the data so this process is called as Ajax BlockDiagram(JS->Request->API->Result(XML)->js)-->
+
+
+<!--Http Verbs : GET:get request is used to get the data or when we want to get the data is the request we use-->
+<!--POST:posting some information along with the request-->
+<!--DELETE:is the request is to delete some information -->
+
+<!--Status Codes: Examples:(200-ok),(404-Not Found),(400-Bad Request),(500-Internal Server Error)-->
+
+<!--Adding Additional Information in Urls as we know there multiple urls that we use daily like example googe.com so it will open our browser , if we search for anything like mangoes entering only mangoes at the end of url we can see some key values pairs that we can  also add manually(https://www.google.com/search?q=apple)this is an example-->
+<!--some things in url like url/:&:num&:q&{{id}}&<id> so these are things that tells us to fill those fields these are like variables so we need to pass the valid values because they indicate to provide , so by using providing this we can access some valid information that we required -->
+<!--so when we send wrong key value pairs the api will ignore them and we wont get any error it returns the results for the valid queryies-->
+
+<!--Http Headers: header , value so we can send diff headers to get the info in diff forms like i can give header key as Accept and values as application/js so will get the info in json format and we  can also send the meta data-->
+
+
+<!--Our First Request : Using Fetch(fetch(url))-->
+<!--Axios : Which is an library used to create or to make HTTP requests-->
+
+
+
+

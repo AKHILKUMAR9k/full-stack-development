@@ -1,0 +1,113 @@
+<!--Mongoose-->
+<!--A library that creates a connection between MongoDB& Node.js JavaScript Runtime Environment-->
+<!--it is an ODM(Object Data Modeling) Library-->
+
+<!-- 
+When we run:
+mongoose.connect('mongodb://127.0.0.1:27017/test');
+
+👉 It sometimes "waits" for a while before either connecting successfully or throwing an error.  
+This happens because of how Mongoose handles connections internally.
+
+1. **Network Handshake**  
+   - Mongoose must talk to the MongoDB server running at `127.0.0.1:27017`.  
+   - This involves a network handshake and authentication (if enabled).  
+   - If the MongoDB server is not running or is busy, the connection takes longer.
+
+2. **Retries**  
+   - By default, Mongoose will retry the connection multiple times before giving up.  
+   - It doesn’t immediately throw an error, instead it waits and retries.  
+   - That’s why you notice the "waiting period".
+
+3. **Event Loop Behavior**  
+   - Node.js runs everything asynchronously.  
+   - The `mongoose.connect()` function returns a **Promise**, which resolves only when the connection is established.  
+   - Until then, it looks like the code is "waiting".
+
+4. **Timeouts**  
+   - If MongoDB is unreachable, Mongoose waits for the configured timeout period (default ~30 seconds) before failing.  
+   - This explains why it doesn’t fail instantly.
+
+✅ In short:  
+The "waiting" is normal. Mongoose is trying to connect, retry, and establish communication with MongoDB.  
+If you want faster feedback (success or error), you can configure options like `serverSelectionTimeoutMS`.
+
+Example:
+mongoose.connect('mongodb://127.0.0.1:27017/test', { serverSelectionTimeoutMS: 5000 });
+
+This will fail within 5 seconds if MongoDB isn’t available.-->
+
+
+<!--IN SHORT:It waits for some time because it needs to establish a network connection, handshake with MongoDB, and set up a connection pool before confirming success.-->
+
+<!--Schema: Schema defines the shape of the documents within that collection-->
+
+<!--Models: Model in mongoose is a class with which we construct documents-->
+
+
+
+<!-- 
+Code Execution: node indess.js
+---------------------------------
+
+1. **Connection**
+   - When running `node indess.js`, the file connects to MongoDB using:
+     await mongoose.connect('mongodb://127.0.0.1:27017/test');
+   - If the connection is successful, it prints:
+     connection successful
+
+2. **Node REPL**
+   - Running just `node` opens the Node.js REPL (interactive shell).
+   - `.load indess.js` loads and executes the file inside REPL.
+
+3. **Schema**
+   - Defined using:
+     const userSchema = new mongoose.Schema({
+        name: String,
+        email: String,
+        age: Number,
+     })
+   - A schema defines the structure of documents in a collection.
+
+4. **Model**
+   - Created using:
+     const User = mongoose.model("User", userSchema);
+   - A Model is a class that interacts with the MongoDB collection.
+
+5. **Creating Document**
+   - New object created:
+     const user1 = new User({
+        name: "Adam",
+        email: "adam@yahoo.in",
+        age: 48,
+     });
+   - This creates a JavaScript object mapped to MongoDB, but it’s not saved yet.
+
+6. **Output**
+   - At first, when printing `user1`, it shows:
+     Promise { <pending> }
+   - This happens because saving to MongoDB is asynchronous (returns a Promise).
+   - After resolving, the document shows with an auto-generated `_id`:
+     {
+       name: 'Adam',
+       email: 'adam@yahoo.in',
+       age: 48,
+       _id: new ObjectId('68a706aa7415a470aedc2553')
+     }
+
+7. **Note**
+   - `user1` is created locally. To actually save it in the database, 
+     you must call:
+       await user1.save();
+
+✅ Summary:
+- Schema = structure
+- Model = bridge between schema & collection
+- Document = instance of model
+- `save()` actually writes the document to MongoDB.
+-->
+
+
+<!--Note:Mongoose uses Operation Buffering: Mongoose lets you start using your models immediately,without waiting for mongoose to establish a connection to MongoDB.-->
+
+<!--https://mongoosejs.com/docs/api/model.html  go to this website you will find more about mongodb -->

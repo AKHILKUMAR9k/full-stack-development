@@ -1,0 +1,21 @@
+<!--Faker: it is an package that we need to install, it is to generate fake data-->
+
+<!--MySQL2 Package:To connect Node with MySQL-->
+
+<!--connection.end(); //to close connection-->
+
+<!--so whenever client sends the request to the server , the server contains apis which can process the user request, if the user want to change anything the server will interact with sql to make changes to the db , even though it happens there is no acknowledgement 
+from the sql to the server that the info was updated , so in this case we use mysql2 package which builds the connection with sql, then there will be an interaction between the server and sqldb-->
+
+<!--so below is the info about using mysql in cli-->
+<!--actually there are threee ways-->
+<!--1.using workbench , means creating queries and executing them in workbench only-->
+<!--2.Mysql package=>node.js-->
+<!--3.CLI(COMMAND LINE INTERFACE):syntax : /usr/local/mysql/bin/mysql-u root -p-->
+<!--4.Create schema.sql
+then, source schema.sql// in cli-->
+
+<!--Creating  Our Routes-->
+
+<!--GET/user/:id/edit :  To get form to edit the username, based on id this form will require a password-->
+<!--PATCH/user/:id  : To edit username, if correct password was entered in form-->

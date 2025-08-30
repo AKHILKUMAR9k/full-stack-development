@@ -1,0 +1,262 @@
+<!--What is MongoDB?
+MongoDB is a NoSQL database (not like traditional SQL databases). Instead of storing data in tables and rows, it stores data in documents (like JSON objects).
+
+Key Points:
+
+🗂️ Document-based → Data is stored in JSON-like format ({ key: value }).
+
+🔑 Schema-less → You don’t need to define tables/columns before inserting data.
+
+⚡ Fast and Scalable → Handles large amounts of data efficiently.
+
+🌍 Cross-platform → Works on Windows, Linux, macOS.
+
+🔄 Used with Node.js & Express → Commonly used in the MERN stack (MongoDB, Express, React, Node).
+
+Why Developers Use MongoDB:
+
+Easy to store real-world objects (like user profiles, products, orders).
+
+Flexible structure → you can add/remove fields anytime.
+
+Works really well with JavaScript since data looks like JSON.
+
+Powerful querying & aggregation features. -->
+
+<!--The Shell-->
+
+<!--mongosh //to start-->
+<!--whenever we open mongodb it will create an temporary database , in which we can store data  ex:test-->
+
+<!--use college //to create&use a new database called "college"-->
+
+
+<!--the data can be inserted into mongo db or db , in the form of BSON Data(Binary JSON)-->
+
+<!--Collections-->
+<!--Document: Mongo stores data in form of documents (BSON docs)-->
+<!--Collection: MongoDB stores documents in collections-->
+
+<!--INSERT in DB-->
+<!--insertOne-->
+<!--db.collection.insertOne(): inserts a single document into a collection.-->
+
+<!--show collections-->
+<!--db.student.insertOne({name: "akhil", marks:19})-->
+<!--db.student.find(): it is used to return the complete data , that is inside a particular db -->
+
+<!--if a collection does not exist, mongodb creates the collection when you first store data for that collection.-->
+
+<!--insertMany(array of documents)-->
+<!--db.collection.insertMany(): inserts multiple documents into a collection-->
+
+<!--FIND in DB-->
+<!--db.collection.find() //returns everything-->
+
+<!--for specific queries-->
+<!--db.collection.find({key:value}): it returned by cursor, which is reference to original-->
+<!--db.collection.findOne({key:value}): it returns the actual document-->
+
+<!---->
+<!-- 
+📌 MongoDB Practice Notes
+Database Name: college
+Collection: student
+-->
+
+<!-- Switch to database 'test' -->
+test> db
+test
+
+<!-- Switch to a new database 'college' -->
+test> use college
+switched to db college
+
+<!-- Show collections in the 'college' database -->
+college> show collections
+
+<!-- Insert one document into 'student' collection -->
+college> db.student.insertOne({name: "adam", age: 19, marks: 88})
+# Output: acknowledged, insertedId created
+
+<!-- Find all documents in 'student' collection -->
+college> db.student.find()
+# Result:
+# {
+#   _id: ObjectId(...),
+#   name: 'adam',
+#   age: 19,
+#   marks: 88
+# }
+
+<!-- Insert another document -->
+college> db.student.insertOne({name: "bob", age: 19, marks: 75})
+
+<!-- Find all documents -->
+college> db.student.find()
+# Result:
+# adam → age: 19, marks: 88
+# bob → age: 19, marks: 75
+
+<!-- Insert multiple documents at once -->
+college> db.student.insertMany([
+  {name: "akhil", marks: 64, city: "delhi"}, 
+  {name: "bob", marks: 70, city: "mumbai"}
+])
+
+<!-- Find all documents again -->
+college> db.student.find()
+# Result:
+# adam → age: 19, marks: 88
+# bob → age: 19, marks: 75
+# akhil → marks: 64, city: delhi
+# bob → marks: 70, city: mumbai
+
+<!-- Query: Find students with marks greater than 75 -->
+college> db.student.find({marks: {$gt: 75}})
+# Result:
+# adam → marks: 88
+
+<!-- Query: Find students whose city is either Delhi or Mumbai -->
+college> db.student.find({city: {$in: ["Delhi", "Mumbai"]}})
+# Result: (empty, because cities were saved as lowercase 'delhi' & 'mumbai')
+
+<!-- Query: Find students who have marks > 75 OR city = "Delhi" -->
+<!--college> db.student.find({$or: [{marks: {$gt: 75}}, {city: "Delhi"}]})
+# Result:
+# adam → marks: 88
+-->
+
+<!--UPDATE in DB:-->
+<!--updateOne: db.collection.updateOne() :
+Updates at most a single document that match a specified filter even though multiple documents may match the specified filter-->
+
+<!--db.collection.updateOne(<filter>,<update>,<options>)-->
+<!--db.student.updateOne({name:"adam"}, {$set: {marks:99}})-->
+<!--db.collection.updateMany(): update all documents that match a specified filter-->
+<!--db.collection.replaceOne() : replaces at most a single document that match a specified filter even though multiple documents may match the specified filter-->
+
+<!-- 
+📌 MongoDB Update & Replace Practice
+Database: college
+Collection: student
+-->
+
+<!-- Try to update all students whose city = "Delhi" → change to "New Delhi" -->
+college> db.student.updateMany(
+  {city: "Delhi"}, 
+  {$set: {city: "New Delhi"}}
+)
+
+# Output:
+# matchedCount: 0  → No documents matched
+# modifiedCount: 0 → Nothing updated
+# Reason: In our documents, city is saved as lowercase "delhi", not "Delhi".
+
+<!-- Check documents -->
+college> db.student.find()
+# Result:
+# adam → age: 19, marks: 88
+# bob → age: 19, marks: 75
+# akhil → marks: 64, city: delhi
+# bob → marks: 70, city: mumbai
+
+
+<!-- Replace ONE document where name = "bob" -->
+college> db.student.replaceOne(
+  {name: "bob"}, 
+  {name: "anish", marks: 100}
+)
+
+# Output:
+# matchedCount: 1 → Found one "bob"
+# modifiedCount: 1 → Document replaced
+# Note: replaceOne() replaces the WHOLE document, 
+# so old fields like "age" or "city" are lost unless we add them again.
+
+
+<!-- Check documents again -->
+<!--college> db.student.find()
+# Result:
+# adam → age: 19, marks: 88
+# anish → marks: 100   (replaced one of the "bob" entries)
+# akhil → marks: 64, city: delhi
+# bob → marks: 70, city: mumbai
+-->
+
+<!--db.dropDatabase()-->
+
+<!-- 
+MongoDB Operations on 'student' Collection
+------------------------------------------
+
+1. Delete one document where state = "Haryana"
+------------------------------------------------
+college> db.student.deleteOne({state:"Haryana"})
+Result:
+{ acknowledged: true, deletedCount: 0 }
+
+2. Delete one document where marks = 70
+-----------------------------------------
+college> db.student.deleteOne({marks:70})
+Result:
+{ acknowledged: true, deletedCount: 1 }
+
+3. Find all documents after deletions
+--------------------------------------
+college> db.student.find()
+[
+  {
+    _id: ObjectId('68a600ef4e4299c74aeec4a9'),
+    name: 'adam',
+    age: 19,
+    marks: 88
+  },
+  {
+    _id: ObjectId('68a6011d4e4299c74aeec4aa'),
+    name: 'anish',
+    marks: 100
+  },
+  {
+    _id: ObjectId('68a603724e4299c74aeec4ab'),
+    name: 'akhil',
+    marks: 64,
+    city: 'delhi'
+  },
+  {
+    _id: ObjectId('68a60ecc4e4299c74aeec4ad'),
+    name: 'farah',
+    performance: { marks: 88, grade: 'A' }
+  }
+]
+
+4. Delete many documents where marks < 88
+-------------------------------------------
+college> db.student.deleteMany( {marks: {$lt:88}})
+Result:
+{ acknowledged: true, deletedCount: 1 }
+
+5. Final state of the collection
+---------------------------------
+college> db.student.find()
+[
+  {
+    _id: ObjectId('68a600ef4e4299c74aeec4a9'),
+    name: 'adam',
+    age: 19,
+    marks: 88
+  },
+  {
+    _id: ObjectId('68a6011d4e4299c74aeec4aa'),
+    name: 'anish',
+    marks: 100
+  },
+  {
+    _id: ObjectId('68a60ecc4e4299c74aeec4ad'),
+    name: 'farah',
+    performance: { marks: 88, grade: 'A' }
+  }
+]
+-->
+
+

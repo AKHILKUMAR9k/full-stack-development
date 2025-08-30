@@ -1,0 +1,28 @@
+<!--(Templating): as we know in c++ etc.. the templates are like create once use the same creation multiple times according to the needs, like example when we open instagaram and searching
+for any account it will open that account , if ypu change the url , searching for another account it will open that account with same background with that account ,so here they are not creating the multiple pages, they are using same format for multiple accounts.-->
+
+<!--so one that we use (EJS:Embedded Javascript templates): EJS is a simple templating language that lets you generate HTML markup with plain javascript.-->
+
+<!--Interpolation Syntax: interpolation refers to embedding expressions into marked up text.-->
+<!--it makes the html dynamic, it has some tags through that it it will make the html dynamic.-->
+
+<!--<h3>Accounts that follow you :</h3>-->
+    <!--<ul>-->
+        <!--<% for(let name of followers){%>-->
+            <!--<li><%= name %></li>-->
+        <!--<% } %>-->
+    <!--</ul>-->
+
+
+
+<!--Includes are relative to the template with the include call. (This requires the 'filename' option.) For example if you have "./views/users.ejs" and "./views/user/show.ejs" you would use <%- include('user/show'); %>.-->
+<!--mainly it is used to access the sub templates, that means templates under another template-->
+<!--You'll likely want to use the raw output tag (<%-) with your include to avoid double-escaping the HTML output.-->
+
+<!--<ul>-->
+
+  <!--<% users.forEach(function(user){ %>-->
+    <!--<%- include('user/show', {user: user}); %>-->
+  <!--<% }); %>-->
+<!--</ul>-->-->
+

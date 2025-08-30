@@ -1,0 +1,9 @@
+.SearchBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* vertical center */
+  align-items: center;       /* horizontal center */
+  height: 100vh;             /* full viewport height */
+  text-align: center;
+  margin-bottom: 25px;
+}

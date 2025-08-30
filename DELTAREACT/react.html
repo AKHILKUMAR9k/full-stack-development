@@ -1,0 +1,381 @@
+<!--React: It is an Js library to create user interface.-->
+<!--which was developed by facebook, and still maintained by it.-->
+<!--the complete details of react will be available on the offical website of react(react.dev)-->
+<!--create user interfaces from components-->
+<!--so, the components are like reusable functions, that means declaring once and using many times. -->
+<!--react lets you build ui out of individual pieces called components, create your own react components like Thumbnail,likebutton etc , then combine them into entire screens ,pages, and apps.-->
+<!--A Component ia a piece of the ui that has its own logic and appearance. a component can be as small as a button, or as large as an entire page.-->
+<!--Component is a reusable & independent piece of code-->
+
+<!--JSX(JavaScript Extension Syntax): It lets us write HTML directly inside js-->
+<!--the jsx is not a pure js, so there will be a babel javascript compiler , which converts the jsx code into the pure js code internally.--> 
+
+
+
+<!--Set up Local Environment:  by using Create-React-App(older one) v/s Vite-->
+<!--npm create vite@latest-->
+
+<!--(npm run dev)//to start the server-->
+
+
+
+<!-- Import-Export -->
+
+<!-- Import -->
+<!-- import Title from "./Title.jsx"; -->
+
+<!-- Default Export -->
+<!-- export default Title; -->
+
+<!-- Named Export -->
+<!-- export { Title }; -->
+<!-- import { Title } from "./Title.jsx"; -->
+
+<!-- In summary, named exports are useful when you want to export multiple values 
+     and import them with their specific names, while default exports are handy for 
+     exporting a single value and giving it a custom name when importing. 
+     The choice between the two depends on the structure and requirements of your codebase. -->
+
+<!--Writing Markup in JSX-->
+<!--1.Return a single root element-->
+<!--Close all the tags-->
+<!--3.camelCase most of the things-->
+
+
+<!--React Fragment-->
+<!--Fragments let you group a list of children without adding extra nodes to DOM-->
+<!--simply to group multiple components we uses the fragment tags (<> </>)-->
+
+<!--JSX with Curly Braces -->
+<!--function Title() {
+return <p>2*2 ={2*2}</p>;}-->
+
+<!--function Title() {
+let msg="hello world";
+return <p>message says{msg}</p>;}-->
+
+<!--Structuring Components-->
+
+<!--Styling components  in react bwn-->
+
+<!--React Props: Props are the info that you pass to a JSX tag -->
+
+
+
+<!--Dynamic Component Styling:is to give the styles dynamically to components.-->
+
+<!--Activity: Show a Hello Message to the user in different colors.
+Pass 2 values as props : userNmae & textColor-->
+
+
+<!--Events in React-->
+
+
+<!--State in React-->
+<!--The state is a built-in React object that is used to contain data or information about the component.
+A components state can change over time; whenever it changes, the component re-renders, means if any changes happens it will reupdate the component.-->
+
+
+<!--Hooks:  Hooks were a new addition in React 16.8.
+they let you use state and other react features without writing a class.-->
+
+
+<!--useState() :   -->
+<!-- useState() -->
+
+<!-- 
+useState is a React Hook that lets you add a state variable to your component.
+-->
+
+<!-- 
+const [state, setState] = useState(initialState); 
+-->
+
+<!-- 
+useState returns an array with exactly two values:
+1. The current state. During the first render, it will match the initialState you have passed.  
+2. The set function that lets you update the state to a different value and trigger a re-render.
+-->
+
+
+<!--Closure: A closure is a feature in javascript where an inner function has access to the outer (enclosing) functions variables.-->
+
+<!--In js, once a function completes its execution, any variables that were defined inside the function scope cease to exist.-->
+
+
+
+<!--Objects&<State-->
+
+<!--Todo list-->
+
+<!--unique key for list items-->
+<!--Deleting the items in array-->
+<!--Updating in arrays-->
+<!--Changing Todo-->
+
+
+
+<!--Forms in React:  -->
+<!--
+Forms in React
+
+The standard way with Forms is to use Controlled Components. 
+So we make React state to be the “single source of truth”.
+
+In HTML, form elements such as <input>, <textarea>, and <select> 
+typically maintain their own state and update it based on user input. 
+In React, mutable state is typically kept in the state property of components, 
+and only updated with setState().
+
+We can combine the two by making the React state be the “single source of truth”. 
+Then the React component that renders a form also controls what happens in that form 
+on subsequent user input. An input form element whose value is controlled by React 
+in this way is called a “controlled component”.
+
+react old docs
+-->
+
+
+<!--Form Labels in React-->
+
+<!-- 
+📌 React Forms & Related Topics — Explained with Examples
+
+====================================================
+1. Labels in React
+====================================================
+👉 Why? Accessibility: screen readers need labels linked to inputs.
+React uses htmlFor instead of plain for.
+
+Example:
+
+export default function LabelExample() {
+  return (
+    <form>
+      <label htmlFor="fullname">Full Name: </label>
+      <input id="fullname" type="text" placeholder="Enter your name" />
+    </form>
+  );
+}
+
+✅ Clicking on the label will focus the input.
+
+
+====================================================
+2. Handling Multiple Inputs
+====================================================
+👉 Why? Forms usually have more than one field (e.g., name, email, password).
+We handle it with a single state object and event.target.name.
+
+Example:
+
+import { useState } from "react";
+
+export default function MultiInputForm() {
+  const [formData, setFormData] = useState({ name: "", email: "" });
+
+  function handleChange(e) {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value, // dynamic key
+    });
+  }
+
+  return (
+    <form>
+      <input name="name" placeholder="Name" value={formData.name} onChange={handleChange} />
+      <input name="email" placeholder="Email" value={formData.email} onChange={handleChange} />
+      <p>Name: {formData.name}</p>
+      <p>Email: {formData.email}</p>
+    </form>
+  );
+}
+
+
+====================================================
+3. Comments Form
+====================================================
+👉 A simple controlled form where users can add comments.
+
+Example:
+
+import { useState } from "react";
+
+export default function CommentsForm() {
+  const [comment, setComment] = useState("");
+  const [comments, setComments] = useState([]);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (comment.trim() === "") return;
+    setComments([...comments, comment]);
+    setComment("");
+  }
+
+  return (
+    <div>
+      <form onSubmit={handleSubmit}>
+        <textarea
+          value={comment}
+          onChange={(e) => setComment(e.target.value)}
+          placeholder="Write a comment..."
+        />
+        <button type="submit">Add Comment</button>
+      </form>
+
+      <h3>Comments:</h3>
+      <ul>
+        {comments.map((c, i) => (
+          <li key={i}>{c}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+====================================================
+4. Show Comments
+====================================================
+👉 Rendering a list with .map() from state.
+Already covered above — the <ul> section shows comments dynamically.
+
+
+====================================================
+5. Validations
+====================================================
+👉 Check inputs before submitting.
+
+Example:
+
+import { useState } from "react";
+
+export default function ValidationForm() {
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!email.includes("@")) {
+      setError("Invalid email address!");
+    } else {
+      setError("");
+      alert("Submitted: " + email);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="email"
+        placeholder="Enter email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <button type="submit">Submit</button>
+      {error && <p style={{ color: "red" }}>{error}</p>}
+    </form>
+  );
+}
+
+
+====================================================
+6. useEffect()
+====================================================
+👉 Runs side effects. Example: save form data in localStorage.
+
+Example:
+
+import { useState, useEffect } from "react";
+
+export default function EffectExample() {
+  const [name, setName] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("name", name);
+  }, [name]); // runs whenever "name" changes
+
+  return (
+    <div>
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Type name" />
+      <p>Saved in localStorage: {name}</p>
+    </div>
+  );
+}
+
+
+====================================================
+7. Dependencies in useEffect()
+====================================================
+👉 Controls when useEffect runs.
+
+No deps [] → run once (like componentDidMount)
+
+With deps [x] → run whenever x changes
+
+No array → run on every render (⚠️ usually not good)
+
+Example:
+
+useEffect(() => {
+  console.log("Runs once when mounted");
+}, []);
+
+useEffect(() => {
+  console.log("Runs whenever name changes");
+}, [name]);
+
+
+====================================================
+8. Use Cases
+====================================================
+👉 Combine everything: controlled form + validation + side effects.
+
+Example: A login form that validates input and stores username.
+
+import { useState, useEffect } from "react";
+
+export default function LoginForm() {
+  const [username, setUsername] = useState("");
+  const [error, setError] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (username.trim() === "") {
+      setError("Username is required!");
+    } else {
+      setError("");
+      localStorage.setItem("username", username);
+      alert("Welcome, " + username);
+    }
+  }
+
+  useEffect(() => {
+    const saved = localStorage.getItem("username");
+    if (saved) setUsername(saved);
+  }, []);
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        placeholder="Enter username"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+      />
+      <button type="submit">Login</button>
+      {error && <p style={{ color: "red" }}>{error}</p>}
+    </form>
+  );
+}
+
+====================================================
+✅ END OF REACT FORMS NOTES
+====================================================
+-->
+
+
+
+<!--Material UI:-->
+
+<!--react-mini-project-->
+<!--Building a weather widget: using react& material ui-->
